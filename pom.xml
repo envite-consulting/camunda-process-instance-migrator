@@ -188,7 +188,9 @@
 
       <!-- Camunda and CIB7 ship a scala-shaded feel-engine, Operaton an unshaded one. Both define the same
            org.camunda.feel classes with incompatible signatures, so Operaton tests run in their own
-           execution without the shaded jar on the classpath. -->
+           execution without the shaded jar on the classpath.
+           Camunda and CIB7 also both shade Gson as camundajar.impl.com.google.gson, but CIB7 3.x needs a
+           newer Gson (JsonReader.setNestingLimit), so CIB7 tests run without camunda-engine. -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
@@ -202,7 +204,22 @@
             <configuration>
               <excludes>
                 <exclude>**/ProcessInstanceMigratorOperaton*Test.java</exclude>
+                <exclude>**/ProcessInstanceMigratorCIB7*Test.java</exclude>
               </excludes>
+            </configuration>
+          </execution>
+          <execution>
+            <id>cib7-test</id>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <includes>
+                <include>**/ProcessInstanceMigratorCIB7*Test.java</include>
+              </includes>
+              <classpathDependencyExcludes>
+                <classpathDependencyExclude>org.camunda.bpm:camunda-engine</classpathDependencyExclude>
+              </classpathDependencyExcludes>
             </configuration>
           </execution>
           <execution>

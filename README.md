@@ -181,8 +181,8 @@ public class MigratorConfiguration {
                 .targetMinorVersion(2)
                 .majorVersion(1)
                 .migrationInstructions(Arrays.asList(
-                    new MigrationInstructionImpl("UserTask1", "UserTask3"),
-                    new MigrationInstructionImpl("UserTask2", "UserTask3")))
+                    new CustomMigrationInstruction("UserTask1", "UserTask3", false),
+                    new CustomMigrationInstruction("UserTask2", "UserTask3", false)))
                 .build()));
   }
 }

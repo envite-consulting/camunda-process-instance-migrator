@@ -10,7 +10,6 @@ import java.util.Map;
 import org.camunda.bpm.engine.RepositoryService;
 import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.TaskService;
-import org.camunda.bpm.engine.migration.MigrationInstruction;
 import org.camunda.bpm.engine.repository.ProcessDefinition;
 import org.camunda.bpm.engine.runtime.ProcessInstance;
 import org.camunda.bpm.engine.task.Task;
@@ -96,7 +95,7 @@ public class TestHelperCamunda {
       int majorVersion,
       int sourceMinorVersion,
       int targetMinorVersion,
-      List<MigrationInstruction> instructions) {
+      List<CustomMigrationInstruction> instructions) {
     return MinorMigrationInstructions.builder()
         .majorVersion(majorVersion)
         .sourceMinorVersion(sourceMinorVersion)
@@ -115,7 +114,7 @@ public class TestHelperCamunda {
       int majorVersion,
       int sourceMinorVersion,
       int targetMinorVersion,
-      List<MigrationInstruction> instructions,
+      List<CustomMigrationInstruction> instructions,
       Map<String, Object> variables) {
     return MinorMigrationInstructions.builder()
         .majorVersion(majorVersion)

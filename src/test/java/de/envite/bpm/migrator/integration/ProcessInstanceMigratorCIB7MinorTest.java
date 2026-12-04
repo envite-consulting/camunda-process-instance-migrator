@@ -19,11 +19,11 @@ import de.envite.bpm.migrator.ProcessInstanceMigratorBuilder;
 import de.envite.bpm.migrator.instructions.MinorMigrationInstructions;
 import de.envite.bpm.migrator.instructions.impl.MigrationInstructionsImpl;
 import de.envite.bpm.migrator.instructions.impl.MigrationPropertiesImpl;
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import org.camunda.bpm.engine.impl.migration.MigrationInstructionImpl;
 import org.cibseven.bpm.engine.repository.ProcessDefinition;
 import org.cibseven.bpm.engine.runtime.Job;
 import org.cibseven.bpm.engine.runtime.ProcessInstance;
@@ -308,8 +308,8 @@ class ProcessInstanceMigratorCIB7MinorTest {
                 .targetMinorVersion(7)
                 .migrationInstructions(
                     Arrays.asList(
-                        new MigrationInstructionImpl("UserTask1", "UserTask7"),
-                        new MigrationInstructionImpl("UserTask2", "UserTask7")))
+                        new CustomMigrationInstruction("UserTask1", "UserTask7", false),
+                        new CustomMigrationInstruction("UserTask2", "UserTask7", false)))
                 .majorVersion(1)
                 .build()));
 
@@ -410,25 +410,25 @@ class ProcessInstanceMigratorCIB7MinorTest {
   private List<MinorMigrationInstructions> generateMigrationInstructionsFor100To150() {
     return Collections.singletonList(
         TestHelperCIB7.createMinorMigrationInstructions(
-            1, 5, 0, List.of(new MigrationInstructionImpl("UserTask1", "UserTask2"))));
+            1, 5, 0, List.of(new CustomMigrationInstruction("UserTask1", "UserTask2", false))));
   }
 
   private List<MinorMigrationInstructions> generateFaultyMigrationInstructionsFor100To150() {
     return Collections.singletonList(
         TestHelperCIB7.createMinorMigrationInstructions(
-            1, 5, 0, List.of(new MigrationInstructionImpl("UserTask1", "UserTask6"))));
+            1, 5, 0, List.of(new CustomMigrationInstruction("UserTask1", "UserTask6", false))));
   }
 
   private List<MinorMigrationInstructions> generateMigrationInstructionFor100To130() {
     return Collections.singletonList(
         TestHelperCIB7.createMinorMigrationInstructions(
-            1, 3, 0, List.of(new MigrationInstructionImpl("UserTask1", "UserTask3"))));
+            1, 3, 0, List.of(new CustomMigrationInstruction("UserTask1", "UserTask3", false))));
   }
 
   private List<MinorMigrationInstructions> generateMigrationInstructionFor130To150() {
     return Collections.singletonList(
         TestHelperCIB7.createMinorMigrationInstructions(
-            1, 5, 3, List.of(new MigrationInstructionImpl("UserTask3", "UserTask2"))));
+            1, 5, 3, List.of(new CustomMigrationInstruction("UserTask3", "UserTask2", false))));
   }
 
   @Test
@@ -447,7 +447,7 @@ class ProcessInstanceMigratorCIB7MinorTest {
                 1,
                 5,
                 0,
-                List.of(new MigrationInstructionImpl("UserTask1", "UserTask2")),
+                List.of(new CustomMigrationInstruction("UserTask1", "UserTask2", false)),
                 Map.of("newVar", "newValue"))));
     processInstanceMigrator.migrateInstancesOfAllProcesses();
 
@@ -477,7 +477,7 @@ class ProcessInstanceMigratorCIB7MinorTest {
                 1,
                 3,
                 0,
-                List.of(new MigrationInstructionImpl("UserTask1", "UserTask3")),
+                List.of(new CustomMigrationInstruction("UserTask1", "UserTask3", false)),
                 Map.of("firstStepVar", "firstValue"))));
     migrationInstructionsImpl.putInstructions(
         PROCESS_DEFINITION_KEY,
@@ -486,7 +486,7 @@ class ProcessInstanceMigratorCIB7MinorTest {
                 1,
                 5,
                 3,
-                List.of(new MigrationInstructionImpl("UserTask3", "UserTask2")),
+                List.of(new CustomMigrationInstruction("UserTask3", "UserTask2", false)),
                 Map.of("secondStepVar", "secondValue"))));
     processInstanceMigrator.migrateInstancesOfAllProcesses();
 
@@ -527,12 +527,18 @@ class ProcessInstanceMigratorCIB7MinorTest {
         PROCESS_DEFINITION_KEY,
         Collections.singletonList(
             TestHelperCIB7.createMinorMigrationInstructions(
-                1, 1, 0, List.of(new MigrationInstructionImpl("UserTask1", "UserTaskA")))));
+                1,
+                1,
+                0,
+                List.of(new CustomMigrationInstruction("UserTask1", "UserTaskA", false)))));
     migrationInstructionsImpl.putInstructions(
         PROCESS_DEFINITION_KEY,
         Collections.singletonList(
             TestHelperCIB7.createMinorMigrationInstructions(
-                1, 2, 1, List.of(new MigrationInstructionImpl("ReceiveTask1", "ReceiveTaskB")))));
+                1,
+                2,
+                1,
+                List.of(new CustomMigrationInstruction("ReceiveTask1", "ReceiveTaskB", false)))));
 
     processInstanceMigrator.migrateInstancesOfAllProcesses();
 

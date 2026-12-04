@@ -3,9 +3,9 @@ package de.envite.bpm.migrator.integration;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.envite.bpm.migrator.instructions.MinorMigrationInstructions;
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.List;
 import java.util.Map;
-import org.camunda.bpm.engine.migration.MigrationInstruction;
 import org.cibseven.bpm.engine.RepositoryService;
 import org.cibseven.bpm.engine.RuntimeService;
 import org.cibseven.bpm.engine.TaskService;
@@ -94,7 +94,7 @@ public class TestHelperCIB7 {
       int majorVersion,
       int sourceMinorVersion,
       int targetMinorVersion,
-      List<MigrationInstruction> instructions) {
+      List<CustomMigrationInstruction> instructions) {
     return MinorMigrationInstructions.builder()
         .majorVersion(majorVersion)
         .sourceMinorVersion(sourceMinorVersion)
@@ -113,7 +113,7 @@ public class TestHelperCIB7 {
       int majorVersion,
       int sourceMinorVersion,
       int targetMinorVersion,
-      List<MigrationInstruction> instructions,
+      List<CustomMigrationInstruction> instructions,
       Map<String, Object> variables) {
     return MinorMigrationInstructions.builder()
         .majorVersion(majorVersion)

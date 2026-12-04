@@ -15,9 +15,9 @@ import static org.cibseven.bpm.engine.test.assertions.bpmn.BpmnAwareTests.taskSe
 import de.envite.bpm.migrator.ProcessInstanceMigrator;
 import de.envite.bpm.migrator.ProcessInstanceMigratorBuilder;
 import de.envite.bpm.migrator.instructions.impl.MigrationInstructionsImpl;
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.Collections;
 import java.util.List;
-import org.camunda.bpm.engine.impl.migration.MigrationInstructionImpl;
 import org.cibseven.bpm.engine.repository.ProcessDefinition;
 import org.cibseven.bpm.engine.runtime.ProcessInstance;
 import org.cibseven.bpm.engine.test.junit5.ProcessEngineExtension;
@@ -122,7 +122,8 @@ class ProcessInstanceMigratorCIB7CallActivityMinorTest {
                 1,
                 1,
                 0,
-                List.of(new MigrationInstructionImpl("ChildUserTask1", "ChildUserTask2")))));
+                List.of(
+                    new CustomMigrationInstruction("ChildUserTask1", "ChildUserTask2", false)))));
     processInstanceMigrator.migrateProcessInstances(CHILD_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))
@@ -188,7 +189,10 @@ class ProcessInstanceMigratorCIB7CallActivityMinorTest {
         PARENT_PROCESS_KEY,
         Collections.singletonList(
             TestHelperCIB7.createMinorMigrationInstructions(
-                1, 1, 0, List.of(new MigrationInstructionImpl("CallActivity1", "CallActivity2")))));
+                1,
+                1,
+                0,
+                List.of(new CustomMigrationInstruction("CallActivity1", "CallActivity2", false)))));
     processInstanceMigrator.migrateProcessInstances(PARENT_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))

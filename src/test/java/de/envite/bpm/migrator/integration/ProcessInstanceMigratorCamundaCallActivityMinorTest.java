@@ -14,9 +14,9 @@ import static org.camunda.bpm.engine.test.assertions.bpmn.BpmnAwareTests.taskSer
 
 import de.envite.bpm.migrator.ProcessInstanceMigrator;
 import de.envite.bpm.migrator.instructions.impl.MigrationInstructionsImpl;
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.Collections;
 import java.util.List;
-import org.camunda.bpm.engine.impl.migration.MigrationInstructionImpl;
 import org.camunda.bpm.engine.repository.ProcessDefinition;
 import org.camunda.bpm.engine.runtime.ProcessInstance;
 import org.camunda.bpm.engine.test.junit5.ProcessEngineExtension;
@@ -121,7 +121,8 @@ class ProcessInstanceMigratorCamundaCallActivityMinorTest {
                 1,
                 1,
                 0,
-                List.of(new MigrationInstructionImpl("ChildUserTask1", "ChildUserTask2")))));
+                List.of(
+                    new CustomMigrationInstruction("ChildUserTask1", "ChildUserTask2", false)))));
     processInstanceMigrator.migrateProcessInstances(CHILD_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))
@@ -187,7 +188,10 @@ class ProcessInstanceMigratorCamundaCallActivityMinorTest {
         PARENT_PROCESS_KEY,
         Collections.singletonList(
             TestHelperCamunda.createMinorMigrationInstructions(
-                1, 1, 0, List.of(new MigrationInstructionImpl("CallActivity1", "CallActivity2")))));
+                1,
+                1,
+                0,
+                List.of(new CustomMigrationInstruction("CallActivity1", "CallActivity2", false)))));
     processInstanceMigrator.migrateProcessInstances(PARENT_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))

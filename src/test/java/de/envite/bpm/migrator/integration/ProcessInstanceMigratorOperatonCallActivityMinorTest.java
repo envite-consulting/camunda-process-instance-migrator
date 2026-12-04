@@ -15,9 +15,9 @@ import static org.operaton.bpm.engine.test.assertions.bpmn.BpmnAwareTests.taskSe
 import de.envite.bpm.migrator.ProcessInstanceMigrator;
 import de.envite.bpm.migrator.ProcessInstanceMigratorBuilder;
 import de.envite.bpm.migrator.instructions.impl.MigrationInstructionsImpl;
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.Collections;
 import java.util.List;
-import org.camunda.bpm.engine.impl.migration.MigrationInstructionImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -122,7 +122,8 @@ class ProcessInstanceMigratorOperatonCallActivityMinorTest {
                 1,
                 1,
                 0,
-                List.of(new MigrationInstructionImpl("ChildUserTask1", "ChildUserTask2")))));
+                List.of(
+                    new CustomMigrationInstruction("ChildUserTask1", "ChildUserTask2", false)))));
     processInstanceMigrator.migrateProcessInstances(CHILD_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))
@@ -188,7 +189,10 @@ class ProcessInstanceMigratorOperatonCallActivityMinorTest {
         PARENT_PROCESS_KEY,
         Collections.singletonList(
             TestHelperOperaton.createMinorMigrationInstructions(
-                1, 1, 0, List.of(new MigrationInstructionImpl("CallActivity1", "CallActivity2")))));
+                1,
+                1,
+                0,
+                List.of(new CustomMigrationInstruction("CallActivity1", "CallActivity2", false)))));
     processInstanceMigrator.migrateProcessInstances(PARENT_PROCESS_KEY);
 
     assertThat(getRunningProcessInstances(PARENT_PROCESS_KEY, runtimeService()))
