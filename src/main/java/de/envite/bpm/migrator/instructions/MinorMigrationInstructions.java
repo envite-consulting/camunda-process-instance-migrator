@@ -1,10 +1,10 @@
 package de.envite.bpm.migrator.instructions;
 
+import de.envite.bpm.migrator.migration.CustomMigrationInstruction;
 import java.util.List;
 import java.util.Map;
 import lombok.Builder;
 import lombok.NonNull;
-import org.camunda.bpm.engine.migration.MigrationInstruction;
 
 /**
  * Data-Class for migration instructions linked to a single minor migration of a process instance.
@@ -15,6 +15,6 @@ import org.camunda.bpm.engine.migration.MigrationInstruction;
 public record MinorMigrationInstructions(
     int sourceMinorVersion,
     int targetMinorVersion,
-    @NonNull List<MigrationInstruction> migrationInstructions,
+    @NonNull List<CustomMigrationInstruction> migrationInstructions,
     int majorVersion,
     Map<String, Object> variables) {}

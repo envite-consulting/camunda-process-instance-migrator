@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import org.camunda.bpm.engine.migration.MigrationInstruction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,10 +29,10 @@ class MigrationInstructionCombinerTest {
   private static final String ACTIVITY_7 = "CallActivity1";
   private static final String ACTIVITY_8 = "CallActivity2";
 
-  @Mock private MigrationInstruction migrationInstruction1;
-  @Mock private MigrationInstruction migrationInstruction2;
-  @Mock private MigrationInstruction migrationInstruction3;
-  @Mock private MigrationInstruction migrationInstruction4;
+  @Mock private CustomMigrationInstruction migrationInstruction1;
+  @Mock private CustomMigrationInstruction migrationInstruction2;
+  @Mock private CustomMigrationInstruction migrationInstruction3;
+  @Mock private CustomMigrationInstruction migrationInstruction4;
 
   private MinorMigrationInstructions migrationInstructions1To2;
   private MinorMigrationInstructions migrationInstructions2To3;

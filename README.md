@@ -181,8 +181,8 @@ public class MigratorConfiguration {
                 .targetMinorVersion(2)
                 .majorVersion(1)
                 .migrationInstructions(Arrays.asList(
-                    new MigrationInstructionImpl("UserTask1", "UserTask3"),
-                    new MigrationInstructionImpl("UserTask2", "UserTask3")))
+                    new CustomMigrationInstruction("UserTask1", "UserTask3", false),
+                    new CustomMigrationInstruction("UserTask2", "UserTask3", false)))
                 .build()));
   }
 }
@@ -195,6 +195,13 @@ Each `putInstructions` call defines a migration path for one specific process ke
 There is no requirement for all intermediate versions to actually be deployed on the target
 environment. If a production environment jumps from `1.5.x` to `1.8.x` (skipping intermediate
 versions), instructions for `1.5→1.6`, `1.6→1.7`, and `1.7→1.8` are sufficient.
+
+> **Breaking change in 3.0.0:** `MinorMigrationInstructions.migrationInstructions` now takes a
+> `List<de.envite.bpm.migrator.migration.CustomMigrationInstruction>` instead of Camunda's
+> `org.camunda.bpm.engine.migration.MigrationInstruction`, so Operaton and CIB seven users no longer
+> need Camunda engine classes. When upgrading from 2.x, replace
+> `new MigrationInstructionImpl("A", "B")` with `new CustomMigrationInstruction("A", "B", false)`
+> (the third argument is `updateEventTrigger`).
 
 ### Migration properties
 

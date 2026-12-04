@@ -34,6 +34,9 @@ jobs:
             maven_extra_args: ""
           - camunda_variant: camunda-7.23
             maven_extra_args: "-P camunda-7.23"
+          # compatibility check only, not released
+          - camunda_variant: cibseven-2.2
+            maven_extra_args: "-P cibseven-2.2"
     steps:
       - name: Git checkout
         uses: actions/checkout@v7
@@ -81,6 +84,9 @@ jobs:
             maven_extra_args: ""
           - camunda_variant: camunda-7.23
             maven_extra_args: "-P camunda-7.23"
+          # compatibility check only, not released
+          - camunda_variant: cibseven-2.2
+            maven_extra_args: "-P cibseven-2.2"
     steps:
       - name: Git checkout
         uses: actions/checkout@v7
