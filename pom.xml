@@ -353,6 +353,12 @@
       </properties>
     </profile>
     <profile>
+      <id>cibseven-2.2</id>
+      <properties>
+        <cibseven.version>2.2.0</cibseven.version>
+      </properties>
+    </profile>
+    <profile>
       <id>snapshot</id>
       <build>
         <plugins>
